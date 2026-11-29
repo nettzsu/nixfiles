@@ -13,5 +13,6 @@
     enable = true;
     gateway.enable = true;
     settings.model.default = "upstage/solar-mini4:free";
+    environmentFiles = [ "/home/nettzsu/.config/hermes/env" ];
   };
 }
