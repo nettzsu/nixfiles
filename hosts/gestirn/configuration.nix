@@ -48,6 +48,7 @@
   users.users.nettzsu = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
+    linger = true;
     openssh.authorizedKeys.keys = builtins.filter (key: key != "")
       (lib.splitString "\n" (builtins.readFile ./authorized_keys));
   };
@@ -57,6 +58,8 @@
     enable = true;
     settings.PermitRootLogin = lib.mkDefault "yes";
   };
+
+  services.tailscale.enable = true;
 
   # QEMU guest agent: how Proxmox/hVPS talk to the VM (udev-started qemu-guest-agent.service).
   services.qemuGuest.enable = true;
@@ -92,6 +95,8 @@
     nano
     vim
     git
+    tailscale
+    herdr-core
     fastfetch
     htop
   ];
