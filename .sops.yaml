@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: hosts/gestirn/secrets\.yaml$
+    age: age10dj6mskygskmpl89y94ge982wzekafhryp3ahu89ueayls7y59kqkyluf2

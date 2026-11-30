@@ -61,6 +61,24 @@
 
   services.tailscale.enable = true;
 
+  sops = {
+    defaultSopsFile = ./secrets.yaml;
+    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+    secrets."hermes-env" = {
+      format = "yaml";
+      owner = "hermes";
+      group = "hermes";
+      mode = "0400";
+    };
+  };
+
+  services.hermes-agent = {
+    enable = true;
+    addToSystemPackages = true;
+    settings.model.default = "upstage/solar-mini4:free";
+    environmentFiles = [ config.sops.secrets."hermes-env".path ];
+  };
+
   # QEMU guest agent: how Proxmox/hVPS talk to the VM (udev-started qemu-guest-agent.service).
   services.qemuGuest.enable = true;
 

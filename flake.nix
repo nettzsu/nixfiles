@@ -29,23 +29,22 @@
     };
     herdr-nix.url = "github:herdrdev/herdr-nix";
     hermes-agent.url = "github:NousResearch/hermes-agent";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    inputs@{ nixpkgs, home-manager, niri, stylix, musnix, ... }:
+    inputs@{ nixpkgs, home-manager, niri, stylix, musnix, hermes-agent, sops-nix, ... }:
     {
       nixosConfigurations = {
         gestirn = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
             ./hosts/gestirn/configuration.nix
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.extraSpecialArgs = { inherit inputs; };
-              home-manager.users.nettzsu = ./hosts/gestirn/home.nix;
-            }
+            hermes-agent.nixosModules.default
+            sops-nix.nixosModules.sops
           ];
         };
         nykr = nixpkgs.lib.nixosSystem {
