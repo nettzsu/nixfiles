@@ -75,7 +75,14 @@
   services.hermes-agent = {
     enable = true;
     addToSystemPackages = true;
-    settings.model.default = "upstage/solar-mini4:free";
+    settings = {
+      model = {
+        default = "grok-4.7";
+        provider = "xai-oauth";
+        base_url = "https://api.x.ai/v1";
+      };
+      agent.reasoning_effort = "medium";
+    };
     environmentFiles = [ config.sops.secrets."hermes-env".path ];
   };
 
