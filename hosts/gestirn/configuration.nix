@@ -66,15 +66,11 @@
     age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
     secrets."hermes-env" = {
       format = "yaml";
-      owner = "hermes";
-      group = "hermes";
-      mode = "0400";
     };
   };
 
   services.hermes-agent = {
     enable = true;
-    addToSystemPackages = true;
     settings = {
       model = {
         default = "grok-4.7";
@@ -84,6 +80,7 @@
       agent.reasoning_effort = "medium";
     };
     environmentFiles = [ config.sops.secrets."hermes-env".path ];
+    addToSystemPackages = true;
   };
 
   # QEMU guest agent: how Proxmox/hVPS talk to the VM (udev-started qemu-guest-agent.service).
