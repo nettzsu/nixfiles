@@ -125,6 +125,13 @@
   systemd.services.qemu-guest-agent.environment.PATH =
     lib.mkForce "/run/wrappers/bin:/run/current-system/sw/bin:/bin";
 
+  systemd.tmpfiles.rules = [
+    "d /home/nettzsu/wired 0700 nettzsu users -"
+    "a+ /home/nettzsu - - - - user:hermes:--x,mask::--x"
+    "a+ /home/nettzsu/wired - - - - default:user:hermes:rwX,default:mask::rwx"
+    "A+ /home/nettzsu/wired - - - - user:hermes:rwX,mask::rwx"
+  ];
+
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.gc = {
     automatic = true;
