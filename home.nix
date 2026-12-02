@@ -38,6 +38,7 @@
     gimp
     inkscape
     krita
+    graphviz
     uv
   ];
 
