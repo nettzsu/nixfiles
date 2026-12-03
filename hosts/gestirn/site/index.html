@@ -1,1 +1,92 @@
-<h1>nettzsu</h1>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050607">
+  <title>MLXVII</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #050607;
+      font-family: "Arial", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-width: 320px; min-height: 100%; margin: 0; }
+
+    body {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: hidden;
+      place-items: center;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse 52% 47% at 50% 50%, rgba(84, 37, 143, .24), transparent 72%),
+        #050607;
+    }
+
+    body::before,
+    body::after {
+      position: absolute;
+      z-index: -1;
+      width: min(72vw, 900px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      content: "";
+      filter: blur(clamp(70px, 12vw, 180px));
+      opacity: .48;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    body::before {
+      top: -50%;
+      left: -22%;
+      background: radial-gradient(circle, rgba(91, 255, 91, .3), transparent 66%);
+      animation: green-drift 22s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      right: -24%;
+      bottom: -54%;
+      background: radial-gradient(circle, rgba(150, 73, 255, .4), transparent 68%);
+      animation: violet-drift 26s ease-in-out infinite alternate;
+    }
+
+    h1 {
+      margin: 0;
+      padding: 0 .08em .12em 0;
+      background: linear-gradient(112deg, #f1f3ee 12%, #d7c7ff 55%, #c1ff83 94%);
+      background-clip: text;
+      color: transparent;
+      font-size: clamp(5.5rem, 18vw, 16rem);
+      font-weight: 500;
+      letter-spacing: -.105em;
+      line-height: 1;
+      text-indent: -.105em;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 42px rgba(170, 114, 255, .17));
+      user-select: none;
+    }
+
+    @keyframes green-drift {
+      to { transform: translate(35vw, 38vh) scale(1.16); }
+    }
+
+    @keyframes violet-drift {
+      to { transform: translate(-35vw, -35vh) scale(1.12); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <h1>MLXVII</h1>
+</body>
+</html>
