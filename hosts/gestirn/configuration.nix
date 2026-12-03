@@ -141,7 +141,8 @@
   systemd.tmpfiles.rules = [
     "d /home/nettzsu/wired 0700 nettzsu users -"
     "a+ /home/nettzsu - - - - user:hermes:--x,mask::--x"
-    "a+ /home/nettzsu/wired - - - - default:user:hermes:rwX,default:mask::rwx"
+    "a+ /home/nettzsu/wired - - - - default:user:hermes:rwX,default:user:nettzsu:rwX,default:mask::rwx"
+
     "A+ /home/nettzsu/wired - - - - user:hermes:rwX,mask::rwx"
   ];
 
