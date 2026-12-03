@@ -39,7 +39,7 @@
   networking.useDHCP = lib.mkForce false;
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 22 ];
+    allowedTCPPorts = [ 22 80 443 ];
   };
 
   time.timeZone = "Europe/Warsaw";
@@ -81,6 +81,19 @@
     };
     environmentFiles = [ config.sops.secrets."hermes-env".path ];
     addToSystemPackages = true;
+  };
+
+  services.caddy = {
+    enable = true;
+    email = "maximiliankuzniatsou@gmail.com";
+    virtualHosts."nettzsu.tech".extraConfig = ''
+      root * ${./site}
+      file_server
+      encode gzip
+    '';
+    virtualHosts."www.nettzsu.tech".extraConfig = ''
+      redir https://nettzsu.tech{uri} permanent
+    '';
   };
 
   # QEMU guest agent: how Proxmox/hVPS talk to the VM (udev-started qemu-guest-agent.service).
