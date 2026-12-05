@@ -222,6 +222,7 @@
   # Enable stylix.
   stylix = {
     enable = true;
+    enableReleaseChecks = false;
     base16Scheme = "${pkgs.base16-schemes}/share/themes/black-metal-immortal.yaml";
     fonts = {
       sansSerif = {
