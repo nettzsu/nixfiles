@@ -54,6 +54,13 @@
   };
   security.sudo.wheelNeedsPassword = false;
 
+  programs.nh = {
+    enable = true;
+    flake = "/home/nettzsu/wired/nixfiles";
+  };
+
+  services.syncthing.enable = true;
+
   services.openssh = {
     enable = true;
     settings.PermitRootLogin = lib.mkDefault "yes";
@@ -130,6 +137,7 @@
     nano
     vim
     git
+    gh
     tailscale
     herdr-core
     fastfetch
