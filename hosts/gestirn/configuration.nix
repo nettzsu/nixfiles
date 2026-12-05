@@ -11,8 +11,8 @@
     enable = true;
     device = "/dev/sda";
     efiSupport = false;
-    timeout = 1;
   };
+  boot.loader.timeout = 1;
 
   # Root is the single labelled partition make-disk-image creates; grow it to the
   # provisioned disk size on first boot (Hostinger plans resize the disk).
@@ -48,6 +48,7 @@
   users.users.nettzsu = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
+    homeMode = "710";
     linger = true;
     openssh.authorizedKeys.keys = builtins.filter (key: key != "")
       (lib.splitString "\n" (builtins.readFile ./authorized_keys));
@@ -156,18 +157,25 @@
   systemd.services.qemu-guest-agent.environment.PATH =
     lib.mkForce "/run/wrappers/bin:/run/current-system/sw/bin:/bin";
 
-  systemd.tmpfiles.rules = [
+  systemd.tmpfiles.rules = let
+    wiredAcl = lib.concatStringsSep "," [
+      "user:hermes:rwX"
+      "user:nettzsu:rwX"
+      "group::---"
+      "mask::rwx"
+      "other::---"
+      "default:user::rwx"
+      "default:user:hermes:rwx"
+      "default:user:nettzsu:rwx"
+      "default:group::---"
+      "default:mask::rwx"
+      "default:other::---"
+    ];
+  in [
     "d /home/nettzsu/wired 0700 nettzsu users -"
-    "a+ /home/nettzsu/wired - - - - default:user:hermes:rwX,default:user:nettzsu:rwX,default:mask::rwx"
-    "A+ /home/nettzsu/wired - - - - user:hermes:rwX,mask::rwx"
+    "A+ /home/nettzsu/wired - - - - ${wiredAcl}"
+    "a+ /home/nettzsu - - - - user:hermes:--x,group::---,mask::--x"
   ];
-
-  system.activationScripts.hermesHomeAcl = {
-    deps = [ "users" ];
-    text = ''
-      ${pkgs.acl}/bin/setfacl -m u:hermes:--x,m:--x /home/nettzsu
-    '';
-  };
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.gc = {
