@@ -59,6 +59,11 @@
     flake = "/home/nettzsu/wired/nixfiles";
   };
 
+  programs.neovim = {
+    enable = true;
+    defaultEditor = true;
+  };
+
   services.syncthing.enable = true;
 
   services.openssh = {
@@ -134,8 +139,7 @@
     nettools
     curl
     wget
-    nano
-    vim
+    nnn
     git
     gh
     tailscale
@@ -143,6 +147,12 @@
     fastfetch
     htop
   ];
+
+  environment.variables = {
+    NNN_COLORS = "#04050603;4231";
+    NNN_FCOLORS = "030304020706060101050508";
+  };
+
   systemd.services.qemu-guest-agent.environment.PATH =
     lib.mkForce "/run/wrappers/bin:/run/current-system/sw/bin:/bin";
 
