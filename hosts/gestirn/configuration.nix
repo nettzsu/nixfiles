@@ -63,6 +63,14 @@
   programs.neovim = {
     enable = true;
     defaultEditor = true;
+    configure.customLuaRC = ''
+      -- Options
+      vim.opt.number = true
+      vim.opt.scrolloff = 8
+      vim.opt.shiftwidth = 2
+      vim.opt.expandtab = true
+      vim.opt.termguicolors = false
+    '';
   };
 
   services.syncthing.enable = true;
