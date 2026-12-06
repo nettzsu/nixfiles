@@ -17,6 +17,7 @@
     codex
     opencode
     grok-build
+    antigravity-cli
     wl-clipboard
     xwayland-satellite
     telegram-desktop
