@@ -55,6 +55,7 @@
     ./home-manager/direnv.nix
     ./home-manager/tidalcycles.nix
     inputs.hermes-agent.homeManagerModules.default
+    inputs.zen-browser.homeModules.beta # beta, twilight, or twilight-official
   ];
 
   # Customize modules here.
@@ -64,12 +65,9 @@
   #   defaultCacheTtl = 1800;
   #   enableSshSupport = true;
   # };
-  programs.firefox = {
+  programs.zen-browser = {
     enable = true;
-    profiles.nettzsu = {
-      id = 0;
-      isDefault = true;
-    };
+    setAsDefaultBrowser = true;
   };
   programs.gh.enable = true;
   programs.tmux.enable = true;
