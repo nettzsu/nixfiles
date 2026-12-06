@@ -151,6 +151,7 @@
     gh
     tailscale
     herdr-core
+    ghostty.terminfo
     fastfetch
     htop
   ];
