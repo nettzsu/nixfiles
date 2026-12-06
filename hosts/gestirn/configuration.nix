@@ -84,6 +84,7 @@
 
   services.hermes-agent = {
     enable = true;
+    backend.mode = "none";
     settings = {
       model = {
         default = "grok-4.7";
@@ -91,6 +92,11 @@
         base_url = "https://api.x.ai/v1";
       };
       agent.reasoning_effort = "medium";
+      webapp = {
+        enabled = true;
+        host = "100.84.176.18";
+        port = "9119";
+      };
     };
     environmentFiles = [ config.sops.secrets."hermes-env".path ];
     addToSystemPackages = true;
