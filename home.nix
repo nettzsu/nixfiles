@@ -80,7 +80,10 @@
       osc = false;
     };
   };
-  programs.hermes-agent.enable = true;
+  programs.hermes-agent = {
+    enable = true;
+    desktop.enable = true;
+  };
 
   services.hermes-agent = {
     enable = true;
