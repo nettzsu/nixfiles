@@ -74,7 +74,7 @@ in
       "Mod+Print".action.spawn = [ "noctalia" "msg" "plugin" "noctalia/screen_recorder:service" "all" "toggle" ];
 
       # Programs
-      "Mod+Return".action.spawn = "alacritty";
+      "Mod+Return".action.spawn = "ghostty";
       "Mod+Shift+Slash".action.show-hotkey-overlay = [];
   
       # Windows

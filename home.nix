@@ -50,7 +50,6 @@
     ./home-manager/nnn.nix
     ./home-manager/niri.nix
     ./home-manager/neovim.nix
-    ./home-manager/alacritty.nix
     ./home-manager/fastfetch.nix
     ./home-manager/obs-studio.nix
     ./home-manager/direnv.nix
@@ -74,6 +73,15 @@
   };
   programs.gh.enable = true;
   programs.tmux.enable = true;
+  programs.ghostty = {
+    enable = true;
+    enableZshIntegration = true;
+    settings = {
+      window-padding-x = 6;
+      window-padding-y = 6;
+      window-padding-balance = true;
+    };
+  };
   programs.mpv = {
     enable = true;
     config = {
