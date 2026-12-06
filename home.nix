@@ -85,7 +85,10 @@
   services.hermes-agent = {
     enable = true;
     gateway.enable = true;
-    settings.model.default = "upstage/solar-mini4:free";
+    settings = {
+      model.default = "upstage/solar-mini4:free";
+      webapp.enabled = true;
+    };
     environmentFiles = [ "/home/nettzsu/.config/hermes/env" ];
   };
 
