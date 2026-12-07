@@ -15,6 +15,7 @@
       conform-nvim
       telescope-nvim
       orgmode
+      org-roam-nvim
       (nvim-treesitter.withPlugins (p: [
         p.rust
         p.toml
@@ -114,6 +115,10 @@
           time_label = '┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄',
         },
       })
+
+      local roam_dir = vim.fn.expand("~/orgfiles/roam")
+      vim.fn.mkdir(roam_dir, "p")
+      require("org-roam").setup({ directory = roam_dir })
     '';
   };
 
