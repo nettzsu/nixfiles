@@ -14,6 +14,7 @@
     ffmpeg
     ripgrep
     libnotify
+    nodejs
     codex
     opencode
     grok-build
