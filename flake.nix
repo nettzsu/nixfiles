@@ -76,6 +76,10 @@
           path = ./templates/rust;
           description = "Rust dev shell";
         };
+        cpp = {
+          path = ./templates/cpp;
+          description = "C++ dev shell";
+        };
       };
     };
 }
