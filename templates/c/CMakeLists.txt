@@ -2,14 +2,14 @@ cmake_minimum_required(VERSION 3.20)
 
 project(app LANGUAGES C)
 
-set(CMAKE_C_STANDARD 20)
+set(CMAKE_C_STANDARD 17)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(${PROJECT_NAME}
-    src/main.cpp
+    src/main.c
 )
 
 target_compile_options(${PROJECT_NAME} PRIVATE
