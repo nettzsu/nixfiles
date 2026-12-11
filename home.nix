@@ -34,6 +34,7 @@
     surge-xt
     geonkick
     spotify
+    obsidian
     foliate
     papers
     loupe
