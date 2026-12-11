@@ -17,6 +17,9 @@
       orgmode
       org-roam-nvim
       (nvim-treesitter.withPlugins (p: [
+        p.c
+        p.cpp
+        p.cmake
         p.rust
         p.toml
         p.python
@@ -79,6 +82,10 @@
       -- LSP
       local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
+      vim.lsp.config("clangd", {
+        capabilities = capabilities,
+      })
+
       vim.lsp.config("rust_analyzer", {
         capabilities = capabilities,
       })
@@ -87,12 +94,15 @@
         capabilities = capabilities,
       })
       
+      vim.lsp.enable("clangd")
       vim.lsp.enable("rust_analyzer")
       vim.lsp.enable("pyright")
     
       -- Formatting
       require("conform").setup({
         formatters_by_ft = {
+          c = { "clang_format" },
+          cpp = { "clang_format" },
           rust = { "rustfmt" },
           python = { "ruff_format" },
         },
