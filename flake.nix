@@ -80,6 +80,10 @@
           path = ./templates/cpp;
           description = "C++ dev shell";
         };
+        c = {
+          path = ./templates/c;
+          description = "C dev shell";
+        };
       };
     };
 }
