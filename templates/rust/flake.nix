@@ -21,6 +21,9 @@
           rust-analyzer
           pkg-config
         ];
+        buildInputs = with pkgs; [
+          # Project dependencies
+        ];
         RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
       };
     };
