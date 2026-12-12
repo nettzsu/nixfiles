@@ -33,7 +33,7 @@
   - `obs-studio.nix`,
   - `tidalcycles.nix`
   )
-- `templates/rust/`, `templates/cpp/`, `templates/c/`: flake templates with dev shells
+- `templates/`: flake templates with dev shells (`rust/`, `cpp/`, `c/`)
 - `wallpapers/`: wallpapers (`nixos00.png`–`nixos03.png`)
 - `.sops.yaml`: sops-nix rules for `hosts/gestirn/secrets.yaml`
 
