@@ -16,9 +16,10 @@
 
 ## Structure
 
-- `flake.nix`, `flake.lock`: inputs and outputs (NixOS config + templates)
-- `configuration.nix`: system-level configuration
+- `flake.nix`, `flake.lock`: inputs and outputs (NixOS configs + templates)
+- `configuration.nix`: system-level configuration for `nykr`
 - `hardware-configuration.nix`: hardware config for `nykr` (I run it on ThinkPad T480)
+- `hosts/gestirn/`: system config for `gestirn` (VPS)
 - `modules/noctalia.nix`: Noctalia shell configuration
 - `home.nix`: Home Manager entry point
 - `home-manager/`: per-program modules (
@@ -28,13 +29,13 @@
   - `direnv.nix`,
   - `niri.nix`,
   - `neovim.nix`,
-  - `alacritty.nix`,
   - `fastfetch.nix`,
   - `obs-studio.nix`,
   - `tidalcycles.nix`
   )
-- `templates/rust/`: flake template with a Rust dev shell (`flake.nix`, `.envrc`)
-- `wallpapers/`: wallpapers (`nixos.png`)
+- `templates/rust/`, `templates/cpp/`, `templates/c/`: flake templates with dev shells
+- `wallpapers/`: wallpapers (`nixos00.png`–`nixos03.png`)
+- `.sops.yaml`: sops-nix rules for `hosts/gestirn/secrets.yaml`
 
 ## Overview
 
@@ -45,17 +46,20 @@
 
 This is my very first NixOS configuration; it will improve gradually.
 
-It's a flake that uses `nixpkgs-unstable`. The system is set up in `configuration.nix`, and everything about my user (shell, editor, terminal and so on) is managed by Home Manager, with one small file per program in `home-manager/`.
+It's a flake that uses `nixpkgs-unstable`. `nykr` is set up in `configuration.nix`, and everything about my user (shell, editor, terminal and so on) is managed by Home Manager, mostly as one small file per program in `home-manager/`.
 
 I use Niri as my window manager, with Noctalia as the shell on top of it. Colors and fonts come from Stylix, so everything looks the same across apps.
 
-There's also a small Rust dev shell template in `templates/rust/` that I use for my projects.
+The flake also builds `gestirn`, a personal VPS.
+
+There are also small dev shell templates in `templates/` (`rust`, `cpp`, `c`) that I use for my projects.
 
 ## Installation
 
 > [!WARNING]
-> `hardware-configuration.nix` is specific to my machine. Generate your own
-> before building, or the system may not boot.
+> `hardware-configuration.nix` is specific to `nykr`. Generate your own
+> before building, or the system may not boot. `hosts/gestirn/` is a
+> separate VPS config.
 
 **Step 1.** Clone the repo:
 ```sh
@@ -79,8 +83,13 @@ To update inputs: `nix flake update`, then rebuild.
 
 ## Templates
 
-Initialize a Rust dev shell flake:
+Initialize a dev shell flake:
 
 ```sh
+# Rust
 nix flake init -t github:nettzsu/nixfiles#rust
+# C++ 20
+nix flake init -t github:nettzsu/nixfiles#cpp
+# C 17
+nix flake init -t github:nettzsu/nixfiles#c
 ```
