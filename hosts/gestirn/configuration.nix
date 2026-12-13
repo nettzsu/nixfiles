@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
   # NixOS system configuration for the Hostinger KVM template.
@@ -114,7 +114,7 @@
     enable = true;
     email = "maximiliankuzniatsou@gmail.com";
     virtualHosts."nettzsu.tech".extraConfig = ''
-      root * ${./site}
+      root * ${inputs.site}/public
       file_server
       encode gzip
     '';

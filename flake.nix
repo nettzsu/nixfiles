@@ -37,6 +37,10 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    site = {
+      url = "github:nettzsu/nettzsu-web";
+      flake = false;
+    };
   };
 
   outputs =
@@ -45,6 +49,7 @@
       nixosConfigurations = {
         gestirn = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
+          specialArgs = { inherit inputs; };
           modules = [
             ./hosts/gestirn/configuration.nix
             hermes-agent.nixosModules.default
