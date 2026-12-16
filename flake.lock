@@ -545,10 +545,27 @@
         "niri": "niri",
         "nixpkgs": "nixpkgs_3",
         "noctalia": "noctalia",
+        "site": "site",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "tidalcycles": "tidalcycles",
         "zen-browser": "zen-browser"
+      }
+    },
+    "site": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797174503,
+        "narHash": "sha256-3hTFPA7wZOizMQjiZVtGCKvAQCAgpSjwD7HEYmfmMEw=",
+        "owner": "nettzsu",
+        "repo": "nettzsu-web",
+        "rev": "0ed4d50ea5ea3968a514caf8bfef0fac0690b1c4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nettzsu",
+        "repo": "nettzsu-web",
+        "type": "github"
       }
     },
     "sops-nix": {
