@@ -42,6 +42,7 @@
     inkscape
     krita
     graphviz
+    anki
     uv
   ];
 
