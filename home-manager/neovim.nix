@@ -114,8 +114,8 @@
 
       -- Org
       require("orgmode").setup({
-        org_agenda_files = "~/orgfiles/**/*",
-        org_default_notes_file = "~/orgfiles/refile.org",
+        org_agenda_files = "~/Documents/org/**/*",
+        org_default_notes_file = "~/Documents/org/refile.org",
         org_startup_indented = true,
         org_hide_leading_stars = true,
         org_agenda_time_grid = {
@@ -126,7 +126,7 @@
         },
       })
 
-      local roam_dir = vim.fn.expand("~/orgfiles/roam")
+      local roam_dir = vim.fn.expand("~/Documents/org/roam")
       vim.fn.mkdir(roam_dir, "p")
       require("org-roam").setup({ directory = roam_dir })
     '';
