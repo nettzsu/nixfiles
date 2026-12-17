@@ -105,6 +105,20 @@
     environmentFiles = [ "/home/nettzsu/.config/hermes/env" ];
   };
 
+  systemd.user.services.hermes-tunnel = {
+    Unit.Description = "Hermes RoomLink tunnel to gestirn";
+    Service = {
+      ExecStart = "${pkgs.openssh}/bin/ssh -F /dev/null -NT -i %h/.ssh/gestirn"
+        + " -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
+        + " -o ExitOnForwardFailure=yes -o ConnectTimeout=10"
+        + " -o ServerAliveInterval=30 -o ServerAliveCountMax=3"
+        + " -L 127.0.0.1:8642:127.0.0.1:8642 nettzsu@gestirn";
+      Restart = "always";
+      RestartSec = 10;
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
   services.syncthing.enable = true;
 
   stylix.targets = {
