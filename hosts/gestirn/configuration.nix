@@ -105,6 +105,14 @@
         host = "100.84.176.18";
         port = "9119";
       };
+      gateway = {
+        api_server = {
+          enabled = true;
+          host = "127.0.0.1";
+          port = 8642;
+        };
+        room_link_url = "http://127.0.0.1:8642";
+      };
     };
     environmentFiles = [ config.sops.secrets."hermes-env".path ];
     addToSystemPackages = true;
