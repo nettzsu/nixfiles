@@ -101,6 +101,14 @@
     settings = {
       model.default = "upstage/solar-mini4:free";
       webapp.enabled = true;
+      gateway = {
+        api_server = {
+          enabled = true;
+          host = "127.0.0.1";
+          port = 8643;
+        };
+        room_link_url = "http://127.0.0.1:8643";
+      };
     };
     environmentFiles = [ "/home/nettzsu/.config/hermes/env" ];
   };
@@ -112,7 +120,8 @@
         + " -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes"
         + " -o ExitOnForwardFailure=yes -o ConnectTimeout=10"
         + " -o ServerAliveInterval=30 -o ServerAliveCountMax=3"
-        + " -L 127.0.0.1:8642:127.0.0.1:8642 nettzsu@gestirn";
+        + " -L 127.0.0.1:8642:127.0.0.1:8642"
+        + " -R 127.0.0.1:8643:127.0.0.1:8643 nettzsu@gestirn";
       Restart = "always";
       RestartSec = 10;
     };
