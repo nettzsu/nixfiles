@@ -24,6 +24,7 @@
     telegram-desktop
     whatsapp-electron
     libreoffice
+    libresprite
     kdePackages.kdenlive
     musescore
     audacity
