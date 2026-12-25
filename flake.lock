@@ -555,11 +555,11 @@
     "site": {
       "flake": false,
       "locked": {
-        "lastModified": 1797174503,
-        "narHash": "sha256-3hTFPA7wZOizMQjiZVtGCKvAQCAgpSjwD7HEYmfmMEw=",
+        "lastModified": 1797873600,
+        "narHash": "sha256-BRT48uwlNn/u/nyHLrClkccUPXnZjZOwbW/EfQNWXAU=",
         "owner": "nettzsu",
         "repo": "nettzsu-web",
-        "rev": "0ed4d50ea5ea3968a514caf8bfef0fac0690b1c4",
+        "rev": "0c11a297da6ce72d7f8639ac9cb0bf6d4dc59622",
         "type": "github"
       },
       "original": {
