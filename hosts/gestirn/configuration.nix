@@ -3,7 +3,10 @@
 {
   # NixOS system configuration for the Hostinger KVM template.
   # Built into a qcow2 by image.nix via nixpkgs' make-disk-image (no nixos-infect).
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+    ./modules/agy-hc.nix
+  ];
 
   # BIOS/SeaBIOS GRUB on the single legacy (MBR) disk. `device` is the VPS disk (scsi0),
   # used when the customer runs nixos-rebuild; image.nix overrides it for the build VM.
@@ -72,6 +75,10 @@
       vim.opt.termguicolors = false
     '';
   };
+
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "antigravity-cli"
+  ];
 
   services.syncthing.enable = true;
 
@@ -170,6 +177,7 @@
     ghostty.terminfo
     fastfetch
     htop
+    antigravity-cli
   ];
 
   environment.variables = {
