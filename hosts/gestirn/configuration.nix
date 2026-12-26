@@ -5,8 +5,15 @@
   # Built into a qcow2 by image.nix via nixpkgs' make-disk-image (no nixos-infect).
   imports = [
     ./hardware-configuration.nix
-    ./modules/agy-hc.nix
+    inputs.epimelios.nixosModules.default
   ];
+
+  services.epimelios = {
+    enable = true;
+    user = "nettzsu";
+    uid = 1000;
+    workdir = "/home/nettzsu/wired";
+  };
 
   # BIOS/SeaBIOS GRUB on the single legacy (MBR) disk. `device` is the VPS disk (scsi0),
   # used when the customer runs nixos-rebuild; image.nix overrides it for the build VM.

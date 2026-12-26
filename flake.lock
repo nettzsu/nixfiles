@@ -84,6 +84,26 @@
         "type": "github"
       }
     },
+    "epimelios": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798260480,
+        "narHash": "sha256-ulkOmttBBycJLWQZdDNjI2adYyOGdxOtEZG0gGHjgmk=",
+        "owner": "nettzsu",
+        "repo": "epimelios",
+        "rev": "3f5161e55fafb8cff3eb9af40ad28e7327346b18",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nettzsu",
+        "repo": "epimelios",
+        "type": "github"
+      }
+    },
     "firefox-gnome-theme": {
       "flake": false,
       "locked": {
@@ -538,6 +558,7 @@
     },
     "root": {
       "inputs": {
+        "epimelios": "epimelios",
         "herdr-nix": "herdr-nix",
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager_2",

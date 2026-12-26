@@ -29,6 +29,10 @@
     };
     herdr-nix.url = "github:herdrdev/herdr-nix";
     hermes-agent.url = "github:NousResearch/hermes-agent";
+    epimelios = {
+      url = "github:nettzsu/epimelios";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
