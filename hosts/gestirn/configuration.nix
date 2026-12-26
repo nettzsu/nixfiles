@@ -212,6 +212,7 @@
   in [
     "d /home/nettzsu/wired 0700 nettzsu users -"
     "A+ /home/nettzsu/wired - - - - ${wiredAcl}"
+    "A+ /home/nettzsu/wired/vlt - - - - user:syncthing:rwX,default:user:syncthing:rwX,mask::rwx,default:mask::rwx"
     "a+ /home/nettzsu - - - - user:hermes:--x,group::---,mask::--x"
   ];
 
