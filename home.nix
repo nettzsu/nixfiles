@@ -34,6 +34,7 @@
     sonic-visualiser
     surge-xt
     geonkick
+    openutau
     spotify
     obsidian
     foliate
