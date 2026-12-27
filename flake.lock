@@ -91,11 +91,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798271357,
-        "narHash": "sha256-6Qni4X5bzMTQrAFQBBnTjNiXe5M4fNmoUBisUWgCnWQ=",
+        "lastModified": 1798329852,
+        "narHash": "sha256-T1XBlWAl/c9quZP6OZypvZC68V6wrEyiPsmVWgoXlA8=",
         "owner": "nettzsu",
         "repo": "epimelios",
-        "rev": "147fd99f5fa3a935056d30314e05f0ebad9a4691",
+        "rev": "2f859e45df56ecd63943e940e2e385b2dcd8026c",
         "type": "github"
       },
       "original": {
