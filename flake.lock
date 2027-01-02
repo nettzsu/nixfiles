@@ -323,6 +323,23 @@
         "type": "github"
       }
     },
+    "kverd": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798881652,
+        "narHash": "sha256-BoaGNlF7XeSAluzXR9D2+gmW0dvh3KTsJx8uvBmxabA=",
+        "path": "/home/nettzsu/projects/kverd",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/nettzsu/projects/kverd",
+        "type": "path"
+      }
+    },
     "musnix": {
       "inputs": {
         "nixpkgs": [
@@ -566,6 +583,7 @@
         "herdr-nix": "herdr-nix",
         "hermes-agent": "hermes-agent",
         "home-manager": "home-manager_2",
+        "kverd": "kverd",
         "musnix": "musnix",
         "niri": "niri",
         "nixpkgs": "nixpkgs_3",

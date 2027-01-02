@@ -61,6 +61,7 @@
     ./home-manager/direnv.nix
     ./home-manager/tidalcycles.nix
     inputs.hermes-agent.homeManagerModules.default
+    inputs.kverd.homeManagerModules.default
     inputs.zen-browser.homeModules.beta # beta, twilight, or twilight-official
   ];
 
@@ -74,6 +75,17 @@
   programs.zen-browser = {
     enable = true;
     setAsDefaultBrowser = true;
+  };
+  programs.kverd = {
+    enable = true;
+    languages = [
+      {
+        code = "pl";
+        name = "polski";
+        url = "https://kaikki.org/plwiktionary/raw-wiktextract-data.jsonl.gz";
+        lemmatizer = "morfeusz";
+      }
+    ];
   };
   programs.gh.enable = true;
   programs.tmux.enable = true;

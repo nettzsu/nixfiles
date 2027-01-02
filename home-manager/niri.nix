@@ -53,6 +53,10 @@ in
         };
         clip-to-geometry = true;
       }
+      {
+        matches = [ { title = "^kverd$"; } ];
+        open-floating = true;
+      }
     ];
 
     # Don't show hotkey overlay on startup.
@@ -75,6 +79,7 @@ in
 
       # Programs
       "Mod+Return".action.spawn = "ghostty";
+      "Mod+D".action.spawn = "kverd-toggle";
       "Mod+Shift+Slash".action.show-hotkey-overlay = [];
   
       # Windows
